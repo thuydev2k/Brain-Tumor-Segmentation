@@ -1,3 +1,15 @@
+import torch
+import numpy as np
+import matplotlib.pyplot as plt
+
+from dataset import BrainTumorDataset
+from model import SegmentationModel
+from augmentation import val_augs
+from config import DEVICE, ROOT_PATH
+
+model = SegmentationModel()
+model.to(device=DEVICE)
+
 model.load_state_dict(torch.load("best_model.pt"))
 
 def make_inference(idx):
@@ -11,7 +23,7 @@ def make_inference(idx):
 
 split_name = "valid"
 annotation_fname = '_annotations.coco.json'
-val_data = BrainTumorDataset(root_path=root_path, split_name=split_name, annotation_fname=annotation_fname, augmentations=val_augs)
+val_data = BrainTumorDataset(root_path=ROOT_PATH, split_name=split_name, annotation_fname=annotation_fname, augmentations=val_augs)
 val_data
 
 for i in np.random.randint(0, len(val_data), 5):
@@ -22,16 +34,17 @@ for i in np.random.randint(0, len(val_data), 5):
     plt.subplot(1,3,1)
     plt.imshow(np.transpose(image, (1,2,0)))
     plt.axis('off')
-    plt.title('IMAGE');
+    plt.title('IMAGE')
 
     # Show original mask
     plt.subplot(1,3,2)
     plt.imshow(np.transpose(mask, (1,2,0)), cmap='gray')
     plt.axis('off')
-    plt.title('GROUND TRUTH');
+    plt.title('GROUND TRUTH')
 
     # Show predicted mask
     plt.subplot(1,3,3)
     plt.imshow(np.transpose(pred_mask.detach().cpu().squeeze(0), (1,2,0)), cmap='gray')
     plt.axis('off')
-    plt.title('PREDICTION');
+    plt.title('PREDICTION')
+    plt.show()

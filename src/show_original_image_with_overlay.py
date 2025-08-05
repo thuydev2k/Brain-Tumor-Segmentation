@@ -1,4 +1,9 @@
+import numpy as np
+import cv2
 import matplotlib.pyplot as plt
+
+from dataset import BrainTumorDataset
+from config import ROOT_PATH
 
 def im_torch_to_img_plottable(image, mask):
     image = (image.numpy() * 255.0).astype(np.uint8).transpose(1, 2, 0)
@@ -15,11 +20,10 @@ def mask_overlayed_img(image, mask, overlay_color_rgb=(255, 0, 0)):
     overlayed_image = cv2.addWeighted(overlayed_image, 1, color_mask, 0.2, 0)
     return overlayed_image
 
-root_path = "/kaggle/input/brain-tumor-image-dataset-semantic-segmentation"
 split_name = "train"
 annotation_fname = "_annotations.coco.json"
 
-brain_tumor_ds = BrainTumorDataset(root_path=root_path, split_name=split_name, annotation_fname=annotation_fname)
+brain_tumor_ds = BrainTumorDataset(root_path=ROOT_PATH, split_name=split_name, annotation_fname=annotation_fname)
 brain_tumor_ds
 
 random_indices = np.random.randint(0, len(brain_tumor_ds), 10)
@@ -36,3 +40,4 @@ for i, v in enumerate(random_indices):
     ax[0].imshow(img)
     ax[1].imshow(mask, cmap='gray')
     ax[2].imshow(overlayed_img)
+    plt.show()

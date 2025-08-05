@@ -1,17 +1,22 @@
+import torch
 from tqdm import tqdm
 
 from torch.utils.data import DataLoader
+from dataset import BrainTumorDataset
+from augmentation import train_augs, val_augs
+from model import SegmentationModel
+from config import ROOT_PATH, DEVICE, BATCH_SIZE, LR, EPOCHS
 
 split_name = "train"
 annotation_fname = '_annotations.coco.json'
-train_data = BrainTumorDataset(root_path=root_path, split_name=split_name, annotation_fname=annotation_fname, augmentations=train_augs)
+train_data = BrainTumorDataset(root_path=ROOT_PATH, split_name=split_name, annotation_fname=annotation_fname, augmentations=train_augs)
 train_data
 
 len(train_data)
 
 split_name = "test"
 annotation_fname = '_annotations.coco.json'
-test_data = BrainTumorDataset(root_path=root_path, split_name=split_name, annotation_fname=annotation_fname, augmentations=val_augs)
+test_data = BrainTumorDataset(root_path=ROOT_PATH, split_name=split_name, annotation_fname=annotation_fname, augmentations=val_augs)
 test_data
 
 len(test_data)

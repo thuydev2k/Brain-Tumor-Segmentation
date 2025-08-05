@@ -1,6 +1,8 @@
 import torch.nn as nn
-import segmentation_models_pytorch as smp 
+import segmentation_models_pytorch as smp
+
 from segmentation_models_pytorch.losses import DiceLoss
+from config import ENCODER, WEIGHTS
 
 class SegmentationModel(nn.Module):
     def __init__(self):
